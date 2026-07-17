@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="de" class="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Polizei NRW - Vorgangsverwaltung</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#135bec",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101622",
+            },
+            fontFamily: {
+              "display": ["Public Sans", "sans-serif"],
+              "sans": ["Public Sans", "sans-serif"],
+              "arial": ["Arial", "Helvetica", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        display: inline-block;
+        vertical-align: middle;
+      }
+      .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1;
+      }
+      body {
+        font-family: 'Public Sans', sans-serif;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #e2e8f0;
+        border-radius: 10px;
+      }
+      .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #334155;
+      }
+
+      /* Leaflet Custom Overrides for Dark Mode */
+      .leaflet-container {
+        background: #101622;
+        font-family: 'Public Sans', sans-serif;
+      }
+      .leaflet-popup-content-wrapper {
+        background: #1e293b;
+        color: #fff;
+        border-radius: 0.5rem;
+        border: 1px solid #334155;
+      }
+      .leaflet-popup-tip {
+        background: #334155;
+      }
+      .light .leaflet-popup-content-wrapper {
+        background: #fff;
+        color: #000;
+        border: 1px solid #e2e8f0;
+      }
+      .light .leaflet-popup-tip {
+        background: #fff;
+      }
+
+      @media print {
+        @page {
+          margin: 0;
+          size: A4;
+        }
+        body {
+          background: white;
+          height: auto;
+          overflow: visible;
+        }
+        header, aside, footer, .no-print {
+          display: none !important;
+        }
+        #root {
+          display: block;
+          height: auto;
+          overflow: visible;
+        }
+        .print-page {
+          break-after: page;
+          page-break-after: always;
+          width: 210mm;
+          height: 297mm;
+          position: relative;
+          overflow: hidden;
+          background: white !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .print-page:last-child {
+          break-after: auto;
+          page-break-after: auto;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react/": "https://esm.sh/react@18.3.1/",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/": "https://esm.sh/react-dom@18.3.1/",
+    "leaflet": "https://esm.sh/leaflet@1.9.4",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "react-beautiful-dnd": "https://esm.sh/react-beautiful-dnd@13.1.1?external=react,react-dom"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-background-light dark:bg-background-dark text-[#0d121b] dark:text-gray-200 h-screen flex flex-col overflow-hidden">
+    <div id="root" class="h-full flex flex-col"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
